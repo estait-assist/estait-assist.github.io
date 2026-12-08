@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중개 어시스트 — 공인중개사 매물 점검·실거래 도우미</title>
+<meta name="description" content="네이버 매물 점검, 실거래가 PDF, 동·호 장부, 손님 관리를 한 프로그램에서. 공인중개사를 위한 Windows 업무 도우미.">
+<style>
+:root{--ink:#111827;--sub:#5b6474;--line:#e6e9ee;--bg:#f6f7f9;--brand:#2563eb;--brand-weak:#eef4ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:#fff;line-height:1.65;letter-spacing:-.2px}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center}
+.logo i svg{width:18px;height:18px}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+header nav a{color:var(--sub);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:72px 0 56px;background:linear-gradient(180deg,#f4f8ff 0,#fff 100%)}
+.hero h1{font-size:40px;line-height:1.25;margin:0 0 16px;letter-spacing:-1.2px}
+.hero p{font-size:17px;color:var(--sub);margin:0 0 28px;max-width:640px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:var(--sub);font-size:13px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-size:26px;margin:0 0 8px;letter-spacing:-.6px}
+section .lead{color:var(--sub);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:14.5px}
+.price{max-width:460px;border:2px solid var(--brand);border-radius:16px;padding:26px}
+.price .amt{font-size:34px;font-weight:800;letter-spacing:-1px}
+.price .amt small{font-size:15px;font-weight:600;color:var(--sub)}
+.price ul{padding-left:18px;margin:14px 0 0;color:var(--sub);font-size:14.5px}
+.doc{background:var(--bg)}
+.doc .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px;font-size:14.5px}
+.doc h3{font-size:16px;margin:22px 0 6px}
+.doc h3:first-child{margin-top:0}
+.doc p,.doc li{color:#374151}
+.doc ol,.doc ul{padding-left:20px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--bg);font-weight:700;width:28%}
+.fill{background:#fff3b0;border-radius:4px;padding:0 4px}
+footer{background:#111827;color:#c7ccd6;padding:32px 0;font-size:13px;line-height:1.8}
+footer b{color:#fff}
+footer a{color:#c7ccd6}
+footer .links{margin-bottom:10px;display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}header nav{display:none}}
+
+header .btn.sm{padding:8px 14px;font-size:13.5px;margin-left:8px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-weak);border-radius:20px;padding:5px 12px;margin-bottom:18px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--sub)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust svg{width:16px;height:16px;color:#16a34a}
+.hero .grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.mock{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 48px rgba(17,24,39,.10);overflow:hidden;font-size:12.5px}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:#fafbfc;font-weight:700;color:#374151}
+.mock .bar i{width:9px;height:9px;border-radius:50%;background:#e5e7eb;display:inline-block}
+.mock .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px}
+.mock .stats div{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;color:var(--sub);font-size:11px}
+.mock .stats b{display:block;font-size:19px;color:var(--ink);margin-top:2px}
+.mock table{width:100%;border-collapse:collapse}
+.mock th{font-size:11px;color:var(--sub);font-weight:600;background:#fafbfc;padding:7px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}
+.mock td{padding:8px;border-bottom:1px solid #f1f3f6}
+.mock tr.me td{background:#fffbeb}
+.tg{display:inline-block;font-size:10.5px;font-weight:700;border-radius:10px;padding:1px 7px}
+.tg.new{background:#16a34a;color:#fff}.tg.re{background:#0e7490;color:#fff}.tg.me{background:#fff1b8;color:#7a5a00}.tg.ot{background:#f1f3f5;color:#6b7280}
+.lo{font-size:10px;font-weight:700;color:#b42318;background:#fdecec;border-radius:4px;padding:0 4px;margin-left:3px}
+.label{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.5px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps .card .no{width:30px;height:30px;border-radius:50%;background:var(--brand-weak);color:var(--brand);font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.feat.rev > :first-child{order:2}
+.feat h3{font-size:22px;margin:0 0 10px;letter-spacing:-.5px}
+.feat ul{padding-left:18px;color:var(--sub);margin:12px 0 0}
+.feat li{margin:4px 0}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.counters div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:12.5px;color:var(--sub)}
+.counters b{display:block;font-size:24px;margin-top:2px}
+.pdfm{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:12px;box-shadow:0 6px 18px rgba(17,24,39,.06)}
+.pdfm h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:6px}.pdfm h4:before{content:'';width:4px;height:15px;background:var(--brand);border-radius:2px}
+.pdfm .r{display:grid;grid-template-columns:1.6fr .8fr 1fr .7fr;padding:7px 0;border-top:1px solid #eef0f3;align-items:center}
+.pdfm .r b{font-size:14px}
+.hog{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-size:11.5px}
+.hog div{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 4px;text-align:center;color:var(--sub)}
+.hog div.s{background:#eef4ff;border-color:#bfd3f6;color:#1d4ed8;font-weight:700}
+.hog div.j{background:#ecfdf5;border-color:#bbf7d0;color:#047857;font-weight:700}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:#374151}
+.cmp thead th{background:var(--bg);font-size:13.5px}
+.cmp .us{background:var(--brand-weak);font-weight:700;color:var(--brand)}
+.cmp .o{color:#16a34a;font-weight:800}.cmp .x{color:#c3c9d2}.cmp .t{color:#d97706;font-weight:700}
+.priv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.priv .card .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-weak);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.priv .card .ic svg{width:19px;height:19px}
+.price .cta{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.price .tag2{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:20px;padding:3px 10px;margin-bottom:10px}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+details summary::after{content:'+';color:var(--sub);font-weight:400;font-size:20px;line-height:1}
+details[open] summary::after{content:'−'}
+details p{margin:10px 0 0;color:var(--sub);font-size:14.5px}
+.final{text-align:center;background:linear-gradient(180deg,#fff 0,#f4f8ff 100%)}
+.final h2{font-size:30px}
+.final .cta{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+@media(max-width:860px){.hero .grid2,.feat,.steps,.priv{grid-template-columns:1fr}.feat.rev > :first-child{order:0}.mock .stats{grid-template-columns:repeat(3,1fr)}.cmp{font-size:12.5px}.cmp th,.cmp td{padding:9px 6px}}
+.inst{list-style:none;counter-reset:i;padding:0;margin:0;display:grid;gap:10px}.inst li{counter-increment:i;display:grid;grid-template-columns:38px 1fr;gap:4px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.inst li:before{content:counter(i);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}.inst b{font-size:15.5px}.inst span{color:var(--sub);font-size:14.5px}kbd{font-family:inherit;font-size:12.5px;background:#f1f3f6;border:1px solid #dfe3ea;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#111827}
+.ins{background:#f6f7f9}.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}.shot .pic{background:#fff;border-radius:18px;padding:26px 26px 40px;display:flex;align-items:center;justify-content:center;height:280px}
+.cap{display:flex;gap:12px;margin-top:14px}.cap>span{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#111827;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}.cap b{font-size:16px}.cap p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.ss{width:330px;background:#0063b1;color:#fff;padding:16px 16px 14px;font-family:"Segoe UI","Malgun Gothic",sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.25)}.ss b{font-size:18px;font-weight:400;display:block;margin-bottom:10px}.ss p{font-size:11.5px;line-height:1.55;margin:0 0 10px}.ss p.kv{font-size:11.5px}.ss a{font-size:12px;font-weight:700;text-decoration:underline;color:#fff;display:inline-block;padding:2px 3px}
+.ss .btns,.dlg .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.ss .btns span{border:1px solid #fff;padding:5px 16px;font-size:12px}
+.hl{outline:3px solid #22c55e;outline-offset:2px;border-radius:3px}
+.dl{width:330px;margin-bottom:76px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 10px 26px rgba(17,24,39,.15);font-size:12px;position:relative}.dlh{padding:10px 14px;font-weight:700;border-bottom:1px solid #eee}.dlr{display:flex;gap:10px;align-items:flex-start;padding:12px 14px}.dlr .fi{background:#e8eefc;color:#1d4ed8;font-weight:800;font-size:10px;border-radius:5px;padding:6px 5px}.dlr div{flex:1}.dlr small{display:block;color:#b45309;margin-top:3px;line-height:1.45}.dlr .mo{font-weight:800;padding:0 6px}
+.dl .menu{position:absolute;right:-14px;top:98px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.12);padding:5px 0;width:170px}.dl .menu div{padding:7px 12px}.dl .menu .hl2{background:#eef4ff;outline:3px solid #22c55e;outline-offset:-3px;font-weight:700}
+.dlg{width:330px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 10px 26px rgba(17,24,39,.15);padding:16px;font-size:12px}.dlg b{font-size:14px}.dlg p{color:#4b5563;margin:8px 0}.dlg .hl3{color:#1d4ed8;font-weight:700;outline:3px solid #22c55e;outline-offset:2px;border-radius:3px;display:inline-block;padding:1px 3px}.dlg .btns span{border:1px solid #d1d5db;border-radius:6px;padding:5px 14px}.dlg .btns span.hl{background:#f3f4f6}
+@media(max-width:860px){.shots{grid-template-columns:1fr}.ss,.dl,.dlg{width:100%}}
+body{word-break:keep-all;overflow-wrap:break-word}.cmp{table-layout:fixed}.cmp th:first-child,.cmp td:first-child{width:40%}.cmp .o,.cmp .x,.cmp .t{font-size:18px}.cmp th{line-height:1.35}.counters div{display:flex;flex-direction:column;justify-content:space-between;min-height:78px}.mock td,.mock th{white-space:nowrap}.pdfm .r>*{min-width:0}.pdfm .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hog div{white-space:nowrap}
+kbd,.tg,.lo,.btn{white-space:nowrap}
+.price{max-width:600px}.price ul{list-style:none;padding:0;margin:16px 0 0}.price li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;margin:7px 0;line-height:1.6}.price li:before{content:"";width:16px;height:16px;margin-top:4px;border-radius:50%;background:#e8f0fe url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232563eb%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12.5l4.5 4.5L19 7.5%27/%3E%3C/svg%3E") center/11px no-repeat}
+.scr{display:grid;gap:26px}
+.scr figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(15,23,42,.06)}
+.scr img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.scr figcaption{padding:14px 18px;color:var(--sub);font-size:14.5px;line-height:1.7}
+.scr figcaption b{display:block;color:var(--ink,#0f172a);font-size:16px;margin-bottom:2px}
+.beta{background:#fff7e6;border:1px solid #f5c26b;border-radius:12px;padding:12px 16px;font-size:14px;color:#7c4a03;margin:0 0 18px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5L20 11v8.5H4z"/><path d="M8.5 14l2.5 2.5 4.5-4.5"/></svg></i>중개 어시스트</a>
+  <nav><a href="index.html#screens">화면</a><a href="index.html#features">기능</a><a href="index.html#compare">비교</a><a href="index.html#price">요금</a><a href="trial.html">설치 방법</a><a href="index.html#faq">자주 묻는 질문</a></nav>
+  <a class="btn pri sm" href="trial.html">10일 무료 체험</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap grid2">
+  <div>
+    <div class="badge">베타 버전 · 지금은 무료로 써 보세요 · 공인중개사 전용 Windows PC 프로그램</div>
+    <h1>어제 있던 광고인지,<br>정말 새 매물인지<br>매일 아침 한 번에.</h1>
+    <p>관심 단지 네이버 광고를 모아<br>신규 · 다시 올린 광고 · 내 광고 순위를 정리합니다.</p>
+    <div class="cta"><a class="btn pri" href="trial.html">10일 무료로 시작하기</a><a class="btn sec" href="#price">요금 보기</a></div>
+    <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 카드 등록 없이 체험</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 구글 계정으로 로그인</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 자료 자동 보관</span></div>
+  </div>
+  <div class="mock">
+    <div class="bar"><i></i><i></i><i></i>&nbsp;네이버 매물 점검 · 동래 ○○아파트</div>
+    <div class="stats"><div>내 광고<b>12</b></div><div>신규<b style="color:#16a34a">3</b></div><div>중복·새광고<b style="color:#1d4ed8">1</b></div><div>가격 변동<b style="color:#d97706">2</b></div><div>내려간 내광고<b style="color:#dc2626">1</b></div></div>
+    <table><thead><tr><th>상태</th><th>거래</th><th>가격</th><th>동·층</th><th>내 광고 순위</th></tr></thead><tbody>
+      <tr class="me"><td><span class="tg me">내 광고</span></td><td>매매</td><td><b>9.2억</b><span class="lo">최저</span></td><td>105동 7층</td><td><b>1</b> 매경 · 12.01</td></tr>
+      <tr><td><span class="tg new">✦ 신규</span></td><td>전세</td><td><b>6.5억</b></td><td>309동 저층</td><td style="color:#9ca3af">-</td></tr>
+      <tr><td><span class="tg re">↺ 중복·새광고</span></td><td>매매</td><td><b>7.4억</b></td><td>102동 15층</td><td style="color:#9ca3af">-</td></tr>
+      <tr class="me"><td><span class="tg me">내 광고</span></td><td>월세</td><td><b>3천/120</b></td><td>109동 11층</td><td><b>2</b> 뱅크 · 11.30</td></tr>
+    </tbody></table>
+  </div>
+</div></div>
+
+<section id="screens"><div class="wrap">
+  <div class="label">화면 미리보기</div>
+  <h2>이런 화면으로 일합니다</h2>
+  <p class="lead">예시 자료로 만든 실제 화면입니다.</p>
+  <div class="scr">
+    <figure><img src="img/naver.jpg" alt="네이버 매물 점검 화면" loading="lazy"><figcaption><b>네이버 매물 점검</b> 내 광고 · 신규 · 가격 변동을 한눈에</figcaption></figure>
+    <figure><img src="img/props.jpg" alt="매물 관리 화면" loading="lazy"><figcaption><b>매물 관리</b> 단지 전체 동 · 호 장부</figcaption></figure>
+    <figure><img src="img/deals.jpg" alt="실거래 관리 화면" loading="lazy"><figcaption><b>실거래 관리</b> 어느 호실이 언제 얼마에 거래됐는지</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="label">00 · 왜 필요한가요</div>
+  <h2>광고 확인에 쓰는 아침 시간을 줄입니다</h2>
+    <div class="steps">
+    <div class="card"><div class="no">1</div><h3>한 번에 모으기</h3><p>[수집] 한 번으로 관심 단지 광고를 모두 받습니다.</p></div>
+    <div class="card"><div class="no">2</div><h3>어제와 비교하기</h3><p>신규 · 다시 올린 광고 · 가격 변동을 나눠 줍니다.</p></div>
+    <div class="card"><div class="no">3</div><h3>내 장부와 맞추기</h3><p>내 매물인데 광고가 없거나 가격이 다르면 알려 줍니다.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="label">01 · 네이버 매물 점검</div>
+  <div class="feat">
+    <div><h3>진짜 신규와 다시 올린 광고를 구분합니다</h3>
+            <ul><li>지웠다 다시 올린 광고를 따로 표시</li><li>내 광고 순위 · CP사를 한 칸에</li><li>층을 숨긴 광고도 호수를 좁혀 표시</li></ul></div>
+    <div class="panel"><div class="counters"><div>신규<b style="color:#16a34a">3</b></div><div>중복·새광고<b style="color:#1d4ed8">7</b></div><div>가격 변동<b style="color:#d97706">2</b></div><div>더 싼 광고<b style="color:#dc2626">1</b></div><div>내려간 내광고<b style="color:#dc2626">1</b></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label">02 · 실거래가</div>
+  <div class="feat rev">
+    <div><h3>손님에게 보낼 실거래 자료를 바로 만듭니다</h3>
+            <ul><li>신고가 · 최근 거래량 표시</li><li>골라서 PDF · 이미지로 저장</li><li>사무소 이름 · 전화번호 · 로고 자동 표시</li></ul></div>
+    <div class="panel"><div class="pdfm"><h4>12월 3일 부산 주요 아파트 실거래가</h4>
+      <div class="r"><span><b style="font-size:13px">○○센텀파크</b><br><span style="color:#6b7280">재송동 · 2005년</span></span><span>84㎡ 13층</span><b>11억 1,500</b><span>85.7%</span></div>
+      <div class="r"><span><b style="font-size:13px">○○아이파크</b><br><span style="color:#6b7280">온천동 · 2022년</span></span><span>84㎡ 14층</span><b>10억 5,000</b><span>92.1%</span></div>
+      <div class="r"><span><b style="font-size:13px">○○마리나</b><br><span style="color:#6b7280">우동 · 1994년</span></span><span>84㎡ 2층</span><b>9억 9,000</b><span>77.3%</span></div>
+      <div style="border-top:2px solid #1e3a8a;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:800"><span>○○공인중개사사무소</span><span>051-000-0000</span></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label">03 · 매물 관리 · 오늘 할일</div>
+  <div class="feat">
+    <div><h3>단지 전체 동·호 장부와 하루 일정을 함께</h3>
+            <ul><li>건축물대장으로 모든 호실 자동 생성</li><li>호실마다 네이버 광고 · 내 광고 표시</li><li>오늘 연락할 손님 · 일정은 첫 화면에</li></ul></div>
+    <div class="panel"><div class="hog"><div>1501<br>89B</div><div class="s">1502<br>매매 9.2억</div><div>1503<br>84A</div><div>1504<br>84B</div><div>1401<br>89B</div><div>1402<br>89A</div><div class="j">1403<br>전세 6.5억</div><div>1404<br>84B</div><div>1301<br>89B</div><div class="s">1302<br>매매 9.0억</div><div>1303<br>84A</div><div>1304<br>84B</div></div></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <div class="label">04 · 비교</div>
+  <h2>매일 하던 방식과 비교해 보세요</h2>
+  <p class="lead">○ 됨 · △ 손이 많이 감 · ✕ 안 됨</p>
+  <table class="cmp"><thead><tr><th></th><th>엑셀·수기 정리</th><th>네이버 직접 확인</th><th class="us">중개 어시스트</th></tr></thead><tbody>
+    <tr><td>내 광고 순위·CP사 한눈에</td><td class="x">✕</td><td class="t">△</td><td class="us o">○</td></tr>
+    <tr><td>진짜 신규와 다시 올린 광고 구분</td><td class="x">✕</td><td class="x">✕</td><td class="us o">○</td></tr>
+    <tr><td>내려간 내 광고 3일간 알림</td><td class="t">△</td><td class="x">✕</td><td class="us o">○</td></tr>
+    <tr><td>동·호 장부와 광고 연결</td><td class="t">△</td><td class="x">✕</td><td class="us o">○</td></tr>
+    <tr><td>실거래 자료 PDF·이미지</td><td class="t">△</td><td class="x">✕</td><td class="us o">○</td></tr>
+    <tr><td>자료 자동 보관 (PC를 바꿔도 그대로)</td><td class="x">✕</td><td class="x">✕</td><td class="us o">○</td></tr>
+  </tbody></table>
+</div></section>
+
+<section id="privacy-cards"><div class="wrap">
+  <div class="label">05 · 안심하고 쓰세요</div>
+  <h2>손님 정보는 사무소의 것입니다</h2>
+    <div class="priv">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>본인만 열람</h3><p>매물장 · 손님 정보는 내 계정으로 잠겨 있습니다.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></div><h3>자동 보관</h3><p>PC가 고장 나도 자료가 남습니다.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17M7 14.5h3"/></svg></div><h3>카드 정보 미보관</h3><p>카드 번호는 저장하지 않습니다.</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <div class="label">06 · 요금</div>
+  <h2>한 가지 요금으로 모든 기능</h2>
+    <div class="beta"><b>지금은 베타 버전</b> — 결제 없이 쓰실 수 있습니다.</div>
+  <div class="price">
+    <div class="tag2">10일 무료 체험</div>
+    <div class="amt">월 이용료 미정 <small>(정식 출시 때 안내)</small></div>
+    <ul>
+      <li>모든 기능 포함</li>
+<li>카드 등록 없이 10일 무료</li>
+<li>언제든 해지 · 7일 이내 전액 환불</li>
+    </ul>
+    <div class="cta"><a class="btn pri" href="trial.html">무료 체험 시작</a><a class="btn sec" href="legal.html#refund">환불 규정</a></div>
+  </div>
+</div></section>
+
+<section id="faq" class="doc"><div class="wrap">
+  <div class="label">07 · 자주 묻는 질문</div>
+  <h2>자주 묻는 질문</h2>
+    <details><summary>어떤 컴퓨터에서 쓸 수 있나요?</summary><p>Windows 10 이상 PC입니다. 맥과 휴대폰은 아직 안 됩니다.</p></details>
+  <details><summary>네이버 계정이 필요한가요?</summary><p>필요 없습니다. 구글 계정으로 로그인합니다.</p></details>
+  <details><summary>무료 체험이 끝나면 자동으로 결제되나요?</summary><p>카드를 등록하지 않으면 결제되지 않습니다.</p></details>
+  <details><summary>PC를 바꾸거나 여러 대에서 쓸 수 있나요?</summary><p>한 계정은 PC 1대입니다. PC를 바꾸시면 문의해 주세요 — 자료는 그대로 옮겨집니다.</p></details>
+  <details><summary>해지는 어떻게 하나요?</summary><p>[설정 → 사용 계정·구독]에서 바로 해지합니다. 남은 기간은 계속 쓸 수 있습니다.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2>내일 아침 광고 확인, 5분이면 끝납니다</h2>
+    <div class="cta"><a class="btn pri" href="trial.html">10일 무료로 시작하기</a><a class="btn sec" href="#price">요금 보기</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="links"><a href="legal.html#terms">이용약관</a><a href="legal.html#refund">환불 규정</a><a href="legal.html#privacy"><b>개인정보처리방침</b></a></div>
+  <div>지금은 베타 서비스 기간입니다 · 사업자 정보와 결제는 정식 출시 때 안내드립니다</div>
+  <div style="margin-top:8px;opacity:.7">© 2026 중개 어시스트. 결제는 토스페이먼츠가 대행합니다.</div>
+</div></footer>
+</body>
+</html>
