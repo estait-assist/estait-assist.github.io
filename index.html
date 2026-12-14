@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>중개 어시스트 — 공인중개사 매물 점검·실거래 도우미</title>
-<meta name="description" content="네이버 매물 점검, 실거래가 PDF, 동·호 장부, 손님 관리를 한 프로그램에서. 공인중개사를 위한 Windows 업무 도우미.">
+<title>중개 어시스트 — 매일 아침 내 광고, 5분이면 충분합니다</title>
+<meta name="description" content="3천 세대 이상 대단지 현직 소장님 10여 명이 기능을 내고 직접 써 보며 다듬은 공인중개사 전용 앱. 네이버 매물 점검, 동·호 매물장, CP 연결, 실거래 관리를 한 프로그램에서.">
 <style>
 :root{--ink:#111827;--sub:#5b6474;--line:#e6e9ee;--bg:#f6f7f9;--brand:#2563eb;--brand-weak:#eef4ff}
 *{box-sizing:border-box}
@@ -132,44 +132,89 @@ kbd,.tg,.lo,.btn{white-space:nowrap}
 .scr img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
 .scr figcaption{padding:14px 18px;color:var(--sub);font-size:14.5px;line-height:1.7}
 .scr figcaption b{display:block;color:var(--ink,#0f172a);font-size:16px;margin-bottom:2px}
+.made{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.made .card b.num{display:block;font-size:30px;color:var(--brand);letter-spacing:-1px;margin-bottom:2px}
+.vid{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.08);background:#0e1628}
+.vid video{display:block;width:100%;height:auto}
+.hero .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(15,23,42,.12);background:#fff}
+.hero .shot img{display:block;width:100%;height:auto}
+.hero .shot figcaption{padding:10px 14px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+.flow{display:grid;gap:34px;counter-reset:fl}
+.flow figure{margin:0;display:grid;grid-template-columns:1.45fr 1fr;gap:26px;align-items:center}
+.flow figure:nth-child(even){grid-template-columns:1fr 1.45fr}
+.flow figure:nth-child(even) .im{order:2}
+.flow .im{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(15,23,42,.07)}
+.flow .im img{display:block;width:100%;height:auto}
+.flow figcaption h3{margin:0 0 8px;font-size:19px}
+.flow figcaption h3:before{counter-increment:fl;content:counter(fl);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;align-items:center;justify-content:center;margin-right:8px;vertical-align:2px}
+.flow figcaption p{margin:0;color:var(--sub);font-size:15px}
+@media(max-width:760px){.made{grid-template-columns:1fr}.flow figure,.flow figure:nth-child(even){grid-template-columns:1fr}.flow figure:nth-child(even) .im{order:0}}
+.pain{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}.pain li{display:flex;gap:10px;align-items:flex-start;font-size:18.5px;line-height:1.5}.pain svg{flex-shrink:0;width:24px;height:24px;color:#fff;background:#16a34a;border-radius:50%;padding:4px;margin-top:2px}.pain b{color:var(--ink)}
+.seat{margin-top:14px;font-size:14px;color:#7c4a03;background:#fff7e6;border:1px solid #f5c26b;border-radius:10px;padding:9px 12px;display:inline-block}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.days .d{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--brand);border-radius:20px;padding:3px 11px;margin-bottom:10px}.days .card p{font-size:15px}.yl{background:#fff3bf;border-radius:4px;padding:0 5px;color:#7a5a00;font-weight:700}
+@media(max-width:760px){.days{grid-template-columns:1fr}.pain li{font-size:16.5px}}
 .beta{background:#fff7e6;border:1px solid #f5c26b;border-radius:12px;padding:12px 16px;font-size:14px;color:#7c4a03;margin:0 0 18px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="index.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5L20 11v8.5H4z"/><path d="M8.5 14l2.5 2.5 4.5-4.5"/></svg></i>중개 어시스트</a>
-  <nav><a href="index.html#screens">화면</a><a href="index.html#features">기능</a><a href="index.html#compare">비교</a><a href="index.html#price">요금</a><a href="trial.html">설치 방법</a><a href="index.html#faq">자주 묻는 질문</a></nav>
+  <nav><a href="index.html#video">1분 영상</a><a href="index.html#screens">실제 화면</a><a href="index.html#features">기능</a><a href="index.html#compare">비교</a><a href="index.html#price">요금</a><a href="trial.html">설치 방법</a><a href="index.html#faq">자주 묻는 질문</a></nav>
   <a class="btn pri sm" href="trial.html">10일 무료 체험</a>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap grid2">
   <div>
-    <div class="badge">베타 버전 · 지금은 무료로 써 보세요 · 공인중개사 전용 Windows PC 프로그램</div>
-    <h1>어제 있던 광고인지,<br>정말 새 매물인지<br>매일 아침 한 번에.</h1>
-    <p>관심 단지 네이버 광고를 모아<br>신규 · 다시 올린 광고 · 내 광고 순위를 정리합니다.</p>
-    <div class="cta"><a class="btn pri" href="trial.html">10일 무료로 시작하기</a><a class="btn sec" href="#price">요금 보기</a></div>
+    <div class="badge">3천 세대 이상 대단지 현직 소장님 10여 명이 함께 만든 공인중개사 전용 앱</div>
+    <h1>매일 아침 내 광고,<br>5분이면 충분합니다.</h1>
+    <ul class="pain"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>지웠다 다시 올린 광고</b>, 바로 가려냅니다</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>내려간 내 광고 · 순위 밀린 광고</b>, [수집] 한 번으로 봅니다</span></li></ul>
+    <div class="cta"><a class="btn pri" href="trial.html">10일 무료로 시작하기</a><a class="btn sec" href="#video">1분 영상 보기</a></div>
+    <div class="seat">단지마다 함께 쓸 수 있는 소장님 수가 정해져 있습니다 — <b>우리 단지 자리가 남아 있을 때</b> 시작하세요</div>
     <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 카드 등록 없이 체험</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 구글 계정으로 로그인</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 자료 자동 보관</span></div>
   </div>
-  <div class="mock">
-    <div class="bar"><i></i><i></i><i></i>&nbsp;네이버 매물 점검 · 동래 ○○아파트</div>
-    <div class="stats"><div>내 광고<b>12</b></div><div>신규<b style="color:#16a34a">3</b></div><div>중복·새광고<b style="color:#1d4ed8">1</b></div><div>가격 변동<b style="color:#d97706">2</b></div><div>내려간 내광고<b style="color:#dc2626">1</b></div></div>
-    <table><thead><tr><th>상태</th><th>거래</th><th>가격</th><th>동·층</th><th>내 광고 순위</th></tr></thead><tbody>
-      <tr class="me"><td><span class="tg me">내 광고</span></td><td>매매</td><td><b>9.2억</b><span class="lo">최저</span></td><td>105동 7층</td><td><b>1</b> 매경 · 12.01</td></tr>
-      <tr><td><span class="tg new">✦ 신규</span></td><td>전세</td><td><b>6.5억</b></td><td>309동 저층</td><td style="color:#9ca3af">-</td></tr>
-      <tr><td><span class="tg re">↺ 중복·새광고</span></td><td>매매</td><td><b>7.4억</b></td><td>102동 15층</td><td style="color:#9ca3af">-</td></tr>
-      <tr class="me"><td><span class="tg me">내 광고</span></td><td>월세</td><td><b>3천/120</b></td><td>109동 11층</td><td><b>2</b> 뱅크 · 11.30</td></tr>
-    </tbody></table>
-  </div>
+  <figure class="shot"><img src="img/app-naver.jpg" alt="네이버 매물 점검 실제 화면 — 내 광고는 노란 줄"><figcaption>실제 앱 화면 · 내 광고는 노란 줄, 신규 · 가격 변동 · 순위가 한눈에 (샘플 자료)</figcaption></figure>
 </div></div>
 
+<section id="made"><div class="wrap">
+  <div class="label">현장에서 만든 앱</div>
+  <h2>대단지 소장님들이 직접 쓰면서 만들었습니다</h2>
+  <p class="lead">3천 세대 이상 대단지에서 일하는 현직 소장님 10여 명이 필요한 기능을 내고, 실제로 써 보며 불편한 곳을 하나씩 고쳤습니다.</p>
+  <div class="made">
+    <div class="card"><b class="num">10여 명</b><h3>현직 소장님 참여</h3><p>"매일 아침 이게 제일 번거롭다"는 의견에서 기능이 시작됐습니다.</p></div>
+    <div class="card"><b class="num">3천 세대+</b><h3>대단지에서 검증</h3><p>수천 호실 단지도 모든 동 · 호를 자동으로 만들고 광고와 연결합니다.</p></div>
+    <div class="card"><b class="num">5분</b><h3>아침 광고 확인</h3><p>[수집] 한 번으로 어제와 달라진 광고만 골라 봅니다.</p></div>
+  </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <div class="label">1분 영상</div>
+  <h2>설치부터 매물장 · CP 연결 · 실거래 관리까지 1분</h2>
+  <p class="lead">처음 한 번만 따라 하면 다음 날부터는 [수집]만 누르면 됩니다.</p>
+  <div class="vid"><video src="img/start-1min.mp4" poster="img/start-1min-poster.jpg" controls muted playsinline preload="none"></video></div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="label">처음 며칠</div>
+  <h2>첫날 10분이면 준비 끝</h2>
+  <p class="lead">컴퓨터가 익숙하지 않아도 괜찮습니다. 다음에 누를 곳을 앱이 순서대로 보여 드립니다.</p>
+  <div class="days">
+    <div class="card"><div class="d">첫날</div><h3>우리 단지 넣고 [수집]</h3><p>구글 로그인 → 단지 1개 → [수집] → 내 사무소 고르기.<br>내 광고가 <span class="yl">노란 줄</span>로 바로 보입니다.</p></div>
+    <div class="card"><div class="d">첫날 이어서</div><h3>내 광고를 호실에 잇기</h3><p>모든 동 · 호 매물장은 앱이 만들어 둡니다. CP 사이트에서 엑셀만 받으면 내 광고가 몇 동 몇 호인지 저절로 이어집니다. 바쁘시면 내일 해도 됩니다.</p></div>
+    <div class="card"><div class="d">그다음부터</div><h3>매일 아침 [수집]만</h3><p>다시 올린 광고 · 내려간 내 광고 · 가격 바뀐 광고를 5분 안에 확인합니다. 구독하시면 우리 단지 새 실거래 알림도 켜 드립니다.</p></div>
+  </div>
+</div></section>
+
 <section id="screens"><div class="wrap">
-  <div class="label">화면 미리보기</div>
-  <h2>이런 화면으로 일합니다</h2>
-  <p class="lead">예시 자료로 만든 실제 화면입니다.</p>
-  <div class="scr">
-    <figure><img src="img/naver.jpg" alt="네이버 매물 점검 화면" loading="lazy"><figcaption><b>네이버 매물 점검</b> 내 광고 · 신규 · 가격 변동을 한눈에</figcaption></figure>
-    <figure><img src="img/props.jpg" alt="매물 관리 화면" loading="lazy"><figcaption><b>매물 관리</b> 단지 전체 동 · 호 장부</figcaption></figure>
-    <figure><img src="img/deals.jpg" alt="실거래 관리 화면" loading="lazy"><figcaption><b>실거래 관리</b> 어느 호실이 언제 얼마에 거래됐는지</figcaption></figure>
+  <div class="label">실제 화면으로 보기</div>
+  <h2>처음 시작부터 매일 쓰는 화면까지</h2>
+  <p class="lead">모두 실제 앱 화면입니다 (샘플 자료).</p>
+  <div class="flow">
+    <figure><div class="im"><img src="img/app-add.jpg" alt="네이버에서 단지 찾아 추가" loading="lazy"></div><figcaption><h3>우리 단지 넣기</h3><p>[네이버에서 단지 찾기]로 아파트를 찾아 [중개 어시스트에 추가]만 누르세요. 1~5단지처럼 나뉜 단지는 함께 넣을지 물어봅니다.</p></figcaption></figure>
+    <figure><div class="im"><img src="img/app-naver.jpg" alt="네이버 매물 점검" loading="lazy"></div><figcaption><h3>매일 아침 [수집] 한 번</h3><p>내 광고는 노란 줄. 진짜 신규와 지웠다 다시 올린 광고, 가격 변동, 내 광고 순위와 CP사를 한 화면에서 봅니다. 내려간 내 광고는 따로 알려 드립니다.</p></figcaption></figure>
+    <figure><div class="im"><img src="img/app-book.jpg" alt="내 매물장" loading="lazy"></div><figcaption><h3>단지 전체 동 · 호 매물장</h3><p>건축물대장으로 모든 동 · 호를 자동으로 만듭니다. 칸에 바로 적으면 자동 저장되고, 구글시트로 휴대폰에서도 볼 수 있습니다.</p></figcaption></figure>
+    <figure><div class="im"><img src="img/app-cp.jpg" alt="CP 연결 방법 그림" loading="lazy"></div><figcaption><h3>CP사 엑셀로 내 광고 연결</h3><p>방법 그림을 바로 띄워 드립니다. CP 사이트에서 번호 순서대로 [엑셀 다운]만 하면 끝 — 파일을 열 필요도 없습니다.</p></figcaption></figure>
+    <figure><div class="im"><img src="img/app-linked.jpg" alt="호실 연결 완료" loading="lazy"></div><figcaption><h3>알아서 호실에 연결</h3><p>어시스트가 엑셀을 읽어 내 광고를 호실마다 연결하고, 가격과 진행 상태를 채웁니다.</p></figcaption></figure>
+    <figure><div class="im"><img src="img/app-deals.jpg" alt="관심단지 실거래 관리" loading="lazy"></div><figcaption><h3>관심 단지 실거래 관리</h3><p>관심 단지로 넣어 두면 새 실거래가 올라올 때 알려 드립니다. 어느 호실이 언제 얼마에 거래됐는지 바로 확인하세요. (구독하시면 [켜기] 한 번으로)</p></figcaption></figure>
   </div>
 </div></section>
 
@@ -193,7 +238,7 @@ kbd,.tg,.lo,.btn{white-space:nowrap}
 </div></section>
 
 <section><div class="wrap">
-  <div class="label">02 · 실거래가</div>
+  <div class="label">02 · 그리고 더 있어요 — 실거래가</div>
   <div class="feat rev">
     <div><h3>손님에게 보낼 실거래 자료를 바로 만듭니다</h3>
             <ul><li>신고가 · 최근 거래량 표시</li><li>골라서 PDF · 이미지로 저장</li><li>사무소 이름 · 전화번호 · 로고 자동 표시</li></ul></div>
@@ -241,12 +286,12 @@ kbd,.tg,.lo,.btn{white-space:nowrap}
 <section id="price"><div class="wrap">
   <div class="label">06 · 요금</div>
   <h2>한 가지 요금으로 모든 기능</h2>
-    <div class="beta"><b>지금은 베타 버전</b> — 결제 없이 쓰실 수 있습니다.</div>
+    <div class="beta"><b>2027년 1월 1일부터 정식 판매</b> — 지금은 10일 무료 체험으로 써 보세요.</div>
   <div class="price">
     <div class="tag2">10일 무료 체험</div>
-    <div class="amt">월 이용료 미정 <small>(정식 출시 때 안내)</small></div>
+    <div class="amt">월 16,390원 <small>(부가세 포함 · 공급가 14,900원 + 부가세 1,490원)</small></div>
     <ul>
-      <li>모든 기능 포함</li>
+      <li>모든 기능 포함 · 계정 1개 = PC 1대</li>
 <li>카드 등록 없이 10일 무료</li>
 <li>언제든 해지 · 7일 이내 전액 환불</li>
     </ul>
@@ -261,17 +306,22 @@ kbd,.tg,.lo,.btn{white-space:nowrap}
   <details><summary>네이버 계정이 필요한가요?</summary><p>필요 없습니다. 구글 계정으로 로그인합니다.</p></details>
   <details><summary>무료 체험이 끝나면 자동으로 결제되나요?</summary><p>카드를 등록하지 않으면 결제되지 않습니다.</p></details>
   <details><summary>PC를 바꾸거나 여러 대에서 쓸 수 있나요?</summary><p>한 계정은 PC 1대입니다. PC를 바꾸시면 문의해 주세요 — 자료는 그대로 옮겨집니다.</p></details>
+  <details><summary>직원도 같이 쓸 수 있나요?</summary><p>직원마다 구글 계정으로 따로 가입해 쓰시면 됩니다. 요금은 계정마다 받고, 한 PC에서 여러 계정을 쓰는 것도 됩니다.</p></details>
+  <details><summary>실거래는 언제 들어오나요?</summary><p>관심 단지를 넣는 즉시 지난 실거래를 받고, 국토부에 새로 올라온 실거래는 다음 날 아침에 알려 드립니다. 일요일 · 월요일 아침에 올라온 거래는 화요일에 한꺼번에 보여 드립니다.</p></details>
+  <details><summary>첫날 무엇을 해야 하나요?</summary><p>우리 단지 1개 넣기 → [수집] → 내 사무소 고르기 → CP 엑셀로 내 광고 잇기까지 앱이 순서대로 안내합니다 (10분쯤). 실거래 알림은 구독하시면 켜 드립니다.</p></details>
+  <details><summary>우리 단지도 쓸 수 있나요?</summary><p>단지마다 함께 쓸 수 있는 소장님 수를 정해 두고 있습니다 (단지마다 다릅니다). 자리가 다 찬 단지는 쓸 수 없으니, 무료 체험으로 먼저 우리 단지를 넣어 보세요.</p></details>
   <details><summary>해지는 어떻게 하나요?</summary><p>[설정 → 사용 계정·구독]에서 바로 해지합니다. 남은 기간은 계속 쓸 수 있습니다.</p></details>
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2>내일 아침 광고 확인, 5분이면 끝납니다</h2>
+  <h2>매일 아침 내 광고, 5분이면 충분합니다</h2>
     <div class="cta"><a class="btn pri" href="trial.html">10일 무료로 시작하기</a><a class="btn sec" href="#price">요금 보기</a></div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="links"><a href="legal.html#terms">이용약관</a><a href="legal.html#refund">환불 규정</a><a href="legal.html#privacy"><b>개인정보처리방침</b></a></div>
-  <div>지금은 베타 서비스 기간입니다 · 사업자 정보와 결제는 정식 출시 때 안내드립니다</div>
+  <div>상호 에스테잇웍스 · 대표 정주완 · 사업자등록번호 454-16-03281 · 통신판매업 신고번호 신고 진행 중</div>
+  <div>주소 부산광역시 동래구 충렬대로107번길 65, 315동 103호 (온천동, 동래 래미안 아이파크) · 전화 010-5614-3456</div>
   <div style="margin-top:8px;opacity:.7">© 2026 중개 어시스트. 결제는 토스페이먼츠가 대행합니다.</div>
 </div></footer>
 </body>
