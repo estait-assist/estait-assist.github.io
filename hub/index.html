@@ -70,7 +70,7 @@ body::before{
 .intro{margin:10px auto 0;max-width:340px;font-size:15px;color:var(--muted);line-height:1.6}
 
 /* ── CTA 3버튼 ── */
-.cta{display:flex;flex-direction:column;gap:11px;margin:22px 0 20px}
+.cta{display:flex;flex-direction:column;gap:11px;margin:22px 0 12px}
 .btn{
   display:flex;align-items:center;gap:13px;
   padding:14px 16px;border-radius:18px;
@@ -99,6 +99,46 @@ body::before{
 .btn-primary .t small{color:rgba(255,255,255,.8)}
 .btn-primary .arrow{color:#fff}
 .btn .ico.teal{background:var(--teal-soft)}
+
+/* ── 폰→PC 전송 브리지 카드 ── */
+.bridge{
+  background:var(--card);border-radius:var(--radius);
+  padding:16px 14px 14px;margin:0 0 18px;
+  border:1px solid rgba(40,110,117,.16);
+  box-shadow:0 2px 0 rgba(34,37,42,.03),0 10px 26px rgba(34,37,42,.06);
+}
+.bridge h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.025em;line-height:1.4;color:var(--ink)}
+.bridge-lead{margin:6px 0 13px;font-size:13px;color:var(--muted);line-height:1.6}
+.bridge-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mini-btn{
+  -webkit-appearance:none;appearance:none;
+  display:flex;align-items:center;justify-content:center;
+  min-height:46px;padding:7px 5px;border-radius:14px;
+  background:var(--teal-soft);border:1.5px solid rgba(40,110,117,.14);
+  color:var(--teal-dark);font:inherit;font-size:13px;font-weight:800;
+  letter-spacing:-0.02em;line-height:1.3;text-align:center;
+  text-decoration:none;cursor:pointer;
+  word-break:keep-all;overflow-wrap:normal;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+.mini-btn:hover{background:#d5e8eb;border-color:rgba(40,110,117,.3);transform:translateY(-1px)}
+.mini-btn:active{transform:translateY(0)}
+.mini-btn:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px}
+.toast{
+  position:fixed;left:50%;bottom:22px;z-index:20;
+  width:max-content;
+  max-width:min(420px,calc(100vw - 32px));
+  padding:11px 16px;border-radius:14px;
+  background:#22252a;color:#fff;
+  font-size:13px;font-weight:700;line-height:1.45;text-align:center;
+  letter-spacing:-0.01em;
+  box-shadow:0 12px 28px rgba(34,37,42,.28);
+  opacity:0;visibility:hidden;transform:translate(-50%,10px);
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  pointer-events:none;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* ── 카드 공통 ── */
 .card{
@@ -156,6 +196,10 @@ body::before{
   .btn .t b{font-size:15px}
   .profile h1{font-size:27px}
   .card h2{font-size:19.5px}
+  .bridge{padding:14px 11px 12px}
+  .bridge h2{font-size:15px}
+  .bridge-actions{gap:6px}
+  .mini-btn{font-size:12.5px;border-radius:12px}
 }
 @media (min-width:760px){
   .wrap{padding:46px 24px 56px}
@@ -197,6 +241,18 @@ body::before{
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
   </nav>
+
+  <!-- 2-1. 폰 → PC 전송 브리지 (카톡·문자 공유 / 링크 복사 / 내 메일로 보내기) -->
+  <section class="bridge" id="bridge" aria-labelledby="bridgeTitle">
+    <h2 id="bridgeTitle">📱 폰에서 보셨나요? PC에서 바로 열기</h2>
+    <p class="bridge-lead">Windows PC 전용 프로그램입니다. 아래 버튼으로 카톡 '나와의 채팅'이나 내 메일에 보내 두고, 출근하셔서 PC에서 클릭하시면 바로 설치돼요.</p>
+    <div class="bridge-actions">
+      <button type="button" class="mini-btn" id="btnShare">카톡·문자 공유</button>
+      <button type="button" class="mini-btn" id="btnCopy">링크 복사</button>
+      <a class="mini-btn" id="btnMail" href="mailto:?subject=%5B%EC%A4%91%EA%B0%9C%20%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%8A%B8%5D%20PC%20%EC%84%A4%EC%B9%98%20%EB%A7%81%ED%81%AC&amp;body=%EC%B6%9C%EA%B7%BC%ED%95%98%EC%85%94%EC%84%9C%20PC%EC%97%90%EC%84%9C%20%EC%95%84%EB%9E%98%20%EB%A7%81%ED%81%AC%EB%A5%BC%20%EC%97%B4%EB%A9%B4%20%EB%B0%94%EB%A1%9C%20%EC%84%A4%EC%B9%98%ED%95%A0%20%EC%88%98%20%EC%9E%88%EC%8A%B5%EB%8B%88%EB%8B%A4.%0A%0Ahttps%3A%2F%2Festait-assist.github.io%2Ftrial.html">내 메일로 보내기</a>
+    </div>
+    <div class="toast" id="shareToast" role="status" aria-live="polite"></div>
+  </section>
 
   <!-- 3. 연재 미리보기 -->
   <section class="card" id="series" aria-labelledby="seriesTitle">
@@ -263,5 +319,75 @@ body::before{
   </footer>
 
 </main>
+<script>
+(function(){
+  var TRIAL_URL = 'https://estait-assist.github.io/trial.html';
+  var SHARE_TITLE = '중개 어시스트 10일 무료체험';
+  var SHARE_TEXT = '출근해서 PC에서 이 링크 클릭하면 바로 설치돼요!';
+  var COPY_MSG = "복사됐어요! 카톡 '나와의 채팅'에 붙여 두고 PC에서 여세요";
+  var toastEl = document.getElementById('shareToast');
+  var toastTimer = null;
+
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+
+  function legacyCopy(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = TRIAL_URL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function copyLink(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(TRIAL_URL).then(function(){ return true; }, function(){ return legacyCopy(); });
+    }
+    return Promise.resolve(legacyCopy());
+  }
+
+  function fallbackCopy(){
+    copyLink().then(function(ok){
+      showToast(ok ? COPY_MSG : '복사가 안 됐어요. 링크를 길게 눌러 복사해 주세요. ' + TRIAL_URL);
+    });
+  }
+
+  var btnShare = document.getElementById('btnShare');
+  if(btnShare){
+    btnShare.addEventListener('click', function(){
+      var data = { title: SHARE_TITLE, text: SHARE_TEXT, url: TRIAL_URL };
+      if(typeof navigator.share === 'function'){
+        try{
+          navigator.share(data).catch(function(err){
+            if(err && err.name === 'AbortError') return;
+            fallbackCopy();
+          });
+        }catch(e){ fallbackCopy(); }
+      }else{
+        fallbackCopy();
+      }
+    });
+  }
+
+  var btnCopy = document.getElementById('btnCopy');
+  if(btnCopy){
+    btnCopy.addEventListener('click', function(){ fallbackCopy(); });
+  }
+})();
+</script>
 </body>
 </html>
